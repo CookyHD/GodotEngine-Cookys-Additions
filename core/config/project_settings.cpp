@@ -1882,6 +1882,8 @@ ProjectSettings::ProjectSettings() {
 	GLOBAL_DEF("navigation/3d/warnings/navmesh_cell_size_mismatch", true);
 #endif // NAVIGATION_3D_DISABLED
 
+	GLOBAL_DEF("display/window/size/skip_taskbar", false);
+
 	ProjectSettings::get_singleton()->add_hidden_prefix("input/");
 }
 

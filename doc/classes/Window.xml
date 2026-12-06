@@ -1001,7 +1001,12 @@
 			[b]Note:[/b] This flag has no effect in embedded windows.
 			[b]Note:[/b] This flag is implemented on Linux (X11), macOS, and Windows.
 		</constant>
-		<constant name="FLAG_MAX" value="13" enum="Flags">
+		<constant name="FLAG_SKIP_TASKBAR" value="13" enum="Flags">
+			Window won't be visible in the taskbar or in the system's window manager's window list.
+			[b]Note:[/b] This flag has no effect in embedded windows.
+			[b]Note:[/b] This flag is implemented only on Windows.
+		</constant>
+		<constant name="FLAG_MAX" value="14" enum="Flags">
 			Max value of the [enum Flags].
 		</constant>
 		<constant name="CONTENT_SCALE_MODE_DISABLED" value="0" enum="ContentScaleMode">

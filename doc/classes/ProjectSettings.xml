@@ -3664,6 +3664,10 @@
 		<member name="xr/shaders/enabled" type="bool" setter="" getter="" default="false">
 			If [code]true[/code], Godot will compile shaders required for XR.
 		</member>
+		<member name="display/window/size/skip_taskbar" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], the main window won't be visible in the taskbar or in the system's window manager's window list.
+			[b]Note:[/b] This property is implemented only on Windows.
+		</member>
 	</members>
 	<signals>
 		<signal name="settings_changed">
