@@ -37,14 +37,14 @@ class Wildcards {
 	}
 
 	static void parser(String &source) {
-		
+
 		PackedStringArray lines = source.split("\n", true);
 
 		for (int index = 0; index < lines.size(); index++) {
 
 			String line = lines.get(index);
 			String key = line.strip_edges();
-			
+
 			if (has(key)) {
 				lines.set(index, "");
 			}
@@ -66,6 +66,5 @@ class Wildcards {
 		}
 	}
 
-	
-};
 
+};

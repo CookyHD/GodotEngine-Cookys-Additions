@@ -213,7 +213,6 @@ void JoypadSDL::process_events() {
 					Input::get_singleton()->set_joy_motion_sensors_rate(joy_id, SDL_GetGamepadSensorDataRate(gamepad, SDL_SENSOR_ACCEL));
 				}
 
-
 				// Querying more information about the joypad
 
 				int joy_battery_percent;
@@ -326,6 +325,17 @@ void JoypadSDL::process_events() {
 					Input::get_singleton()->set_joy_battery_percent(joy_id, sdl_event.jbattery.percent);
 				} break;
 
+				case SDL_EVENT_GAMEPAD_TOUCHPAD_DOWN:
+				case SDL_EVENT_GAMEPAD_TOUCHPAD_MOTION:
+				case SDL_EVENT_GAMEPAD_TOUCHPAD_UP:
+					Input::get_singleton()->joy_touchpad(
+							joy_id,
+							sdl_event.gtouchpad.touchpad,
+							sdl_event.gtouchpad.finger,
+							Vector2(sdl_event.gtouchpad.x, sdl_event.gtouchpad.y),
+							sdl_event.gtouchpad.pressure,
+							sdl_event.type != SDL_EVENT_GAMEPAD_TOUCHPAD_UP);
+					break;
 			}
 		}
 	}
@@ -390,6 +400,10 @@ void JoypadSDL::Joypad::set_joy_motion_sensors_enabled(bool p_enable) {
 
 bool JoypadSDL::Joypad::has_joy_vibration() const {
 	return supports_force_feedback;
+}
+
+int JoypadSDL::Joypad::get_joy_num_touchpads() const {
+	return SDL_GetNumGamepadTouchpads(get_sdl_gamepad());
 }
 
 SDL_Joystick *JoypadSDL::Joypad::get_sdl_joystick() const {

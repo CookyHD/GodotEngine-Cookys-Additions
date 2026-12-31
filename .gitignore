@@ -398,9 +398,7 @@ $RECYCLE.BIN/
 *.generated.props
 
 build.bat
-cookycord_build.bat
 build_templates.bat
 build_all.bat
 
 cookycord_profile.py
-bin_smoll/*
